@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Exkursionsflora" />
+    <link rel="apple-touch-icon" href="/digitale-exkursionsflora/apple-touch-icon.png" />
+    <title>Digitale Exkursionsflora</title>
+    <script type="module" crossorigin src="/digitale-exkursionsflora/assets/index-OaXosMuN.js"></script>
+    <link rel="stylesheet" crossorigin href="/digitale-exkursionsflora/assets/index-D-ScpFSX.css">
+  <link rel="manifest" href="/digitale-exkursionsflora/manifest.webmanifest"></head>
+  <body>
+    <div id="setup">
+      <p>
+        PDF der Exkursionsflora
+        <a
+          href="https://www.flora-austria.at/exkursionsflora.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          >hier</a
+        >
+        kostenlos herunterladen.
+      </p>
+      <p id="status" aria-live="polite">
+        Dann das PDF hier auswählen um die digitale Exkursionsflora zu starten.
+        Die Datei wird nicht hochgeladen, sondern nur lokal im Browser
+        verarbeitet.
+      </p>
+      <progress
+        id="loading-progress"
+        aria-label="Fortschritt beim Laden des PDF"
+        hidden
+      ></progress>
+      <input type="file" id="pdf-file" accept="application/pdf" />
+    </div>
+
+    <div id="viewer">
+      <div id="pages"></div>
+      <div id="viewer-scroll-chip" aria-hidden="true" hidden></div>
+      <div id="viewer-actions">
+        <button
+          id="pdf-search-button"
+          type="button"
+          aria-label="PDF durchsuchen"
+          title="PDF durchsuchen"
+        >
+          Suche
+        </button>
+        <button
+          id="determination-key-button"
+          type="button"
+          aria-label="Zum Bestimmungsschlüssel auf Seite 178"
+          title="Bestimmungsschlüssel"
+        >
+          Schlüssel
+        </button>
+      </div>
+    </div>
+
+    <div id="sheet-backdrop" aria-hidden="true"></div>
+    <section
+      id="reference-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="PDF-Referenz"
+    >
+      <div id="reference-sheet-controls">
+        <button
+          id="reference-sheet-back"
+          class="sheet-control-button"
+          type="button"
+          aria-label="Zurück"
+          disabled
+        >
+          ←
+        </button>
+        <span id="reference-sheet-title"></span>
+        <button
+          id="reference-sheet-open-main"
+          class="sheet-control-button"
+          type="button"
+          aria-label="An dieser Stelle im Hauptfenster weiterlesen"
+          title="Im Hauptfenster weiterlesen"
+          hidden
+        >
+          ↗
+        </button>
+        <button
+          id="reference-sheet-close"
+          class="sheet-control-button"
+          type="button"
+          aria-label="Schließen"
+        >
+          ×
+        </button>
+      </div>
+      <div id="sheet-content" hidden></div>
+      <div id="sheet-viewer">
+        <div id="sheet-pages"></div>
+      </div>
+    </section>
+
+  </body>
+</html>
