@@ -7,33 +7,67 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Exkursionsflora" />
     <link rel="apple-touch-icon" href="/digitale-exkursionsflora/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
     <title>Digitale Exkursionsflora</title>
-    <script type="module" crossorigin src="/digitale-exkursionsflora/assets/index-M0KIbx4i.js"></script>
-    <link rel="stylesheet" crossorigin href="/digitale-exkursionsflora/assets/index-CWMfVlPr.css">
+    <script type="module" crossorigin src="/digitale-exkursionsflora/assets/index-CLp5tc9k.js"></script>
+    <link rel="stylesheet" crossorigin href="/digitale-exkursionsflora/assets/index-D7wB7rNY.css">
   <link rel="manifest" href="/digitale-exkursionsflora/manifest.webmanifest"></head>
   <body>
     <div id="setup">
-      <p>
-        PDF der Exkursionsflora
-        <a
-          href="https://www.flora-austria.at/exkursionsflora3.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          >hier</a
-        >
-        kostenlos herunterladen.
-      </p>
-      <p id="status" aria-live="polite">
-        Dann das PDF hier auswählen um die digitale Exkursionsflora zu starten.
-        Die Datei wird nicht hochgeladen, sondern nur lokal im Browser
-        verarbeitet.
-      </p>
-      <progress
-        id="loading-progress"
-        aria-label="Fortschritt beim Laden des PDF"
-        hidden
-      ></progress>
-      <input type="file" id="pdf-file" accept="application/pdf" />
+      <main id="setup-content">
+        <header id="setup-heading">
+          <h1>DIGITALE EXKURSIONSFLORA</h1>
+          <p class="setup-for">FÜR</p>
+          <p class="setup-regions">
+            ÖSTERREICH<br />LIECHTENSTEIN<br />SÜDTIROL
+          </p>
+        </header>
+
+        <p id="setup-tagline">
+          Die Exkursionsflora augmentiert um interaktive Verweise, Suche und
+          Pflanzenbilder.
+        </p>
+
+        <p id="install-prompt">
+          <button id="install-button" type="button">
+            Als App zum Homescreen hinzufügen
+          </button>
+          <span id="install-help" role="status" hidden></span>
+        </p>
+
+        <section id="upload-section" aria-label="PDF der 3. Auflage öffnen">
+          <input
+            type="file"
+            id="pdf-file"
+            accept="application/pdf"
+            aria-describedby="status"
+          />
+          <label id="upload-picker" for="pdf-file">
+            <span>PDF DER 3. AUFLAGE ÖFFNEN</span>
+          </label>
+          <p id="status" aria-live="polite"></p>
+          <progress
+            id="loading-progress"
+            aria-label="Fortschritt beim Laden des PDF"
+            hidden
+          ></progress>
+        </section>
+
+        <p id="download-prompt">
+          Du brauchst die PDF?
+          <a
+            href="https://www.flora-austria.at/exkursionsflora3.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Hier kostenlos herunterladen.</a
+          >
+        </p>
+      </main>
     </div>
 
     <div id="viewer">
@@ -46,7 +80,7 @@
           aria-label="PDF durchsuchen"
           title="PDF durchsuchen"
         >
-          Suche
+          <img src="/digitale-exkursionsflora/icons/search.svg" alt="" aria-hidden="true" />
         </button>
         <button
           id="determination-key-button"
@@ -54,7 +88,7 @@
           aria-label="Zum Bestimmungsschlüssel auf Seite 178"
           title="Bestimmungsschlüssel"
         >
-          Schlüssel
+          <img src="/digitale-exkursionsflora/icons/key.svg" alt="" aria-hidden="true" />
         </button>
       </div>
     </div>
